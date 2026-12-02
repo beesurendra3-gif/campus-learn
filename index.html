@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Campus Learn - Your Smart AI Learning Platform">
+    <title>Campus Learn | Learn. Understand. Grow.</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <div class="logo">🎓 Campus Learn</div>
+
+        <nav aria-label="Main Navigation">
+            <button class="nav-btn active" data-page="home">Home</button>
+            <button class="nav-btn" data-page="subjects">Subjects</button>
+            <button class="nav-btn" data-page="assistant">AI Assistant</button>
+            <button class="nav-btn" data-page="notes">Notes</button>
+            <button class="nav-btn" data-page="quiz">Quiz</button>
+            <button class="nav-btn" data-page="codelab">Code Lab</button>
+            <button class="nav-btn" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="settings">Settings</button>
+        </nav>
+
+    </header>
+
+    <main id="main-content">
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <h1>Welcome to Campus Learn</h1>
+                <p>Learn. Understand. Grow.</p>
+                <h3>Your Smart AI Learning Platform</h3>
+
+                <button class="primary-btn" data-page="subjects">
+                    Explore Subjects →
+                </button>
+            </div>
+
+            <div class="preferences">
+
+                <label>
+                    Academic Year
+                    <select id="academic-year">
+                        <option value="First Year">First Year</option>
+                        <option value="Second Year">Second Year</option>
+                        <option value="Third Year">Third Year</option>
+                    </select>
+                </label>
+
+                <label>
+                    Language
+                    <select id="language">
+                        <option value="English">English</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="English + Telugu">English + Telugu</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <h2>Explore Your Subjects</h2>
+
+            <div id="subject-container" class="subject-grid">
+
+                <div class="subject-card" data-subject="Computers">
+                    <span>💻</span>
+                    <h3>Computers</h3>
+                    <p>Explore Computer Science</p>
+                </div>
+
+                <div class="subject-card" data-subject="C Programming">
+                    <span>🔧</span>
+                    <h3>C Programming</h3>
+                    <p>Learn Programming Basics</p>
+                </div>
+
+                <div class="subject-card" data-subject="Python">
+                    <span>🐍</span>
+                    <h3>Python</h3>
+                    <p>Master Python Programming</p>
+                </div>
+
+                <div class="subject-card" data-subject="Java">
+                    <span>☕</span>
+                    <h3>Java</h3>
+                    <p>Learn Java Development</p>
+                </div>
+
+                <div class="subject-card" data-subject="Artificial Intelligence">
+                    <span>🤖</span>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Explore the World of AI</p>
+                </div>
+
+            </div>
+
+            <div class="search-section">
+                <h2>Search Anything</h2>
+                <p>Find subjects, topics and learning content.</p>
+
+                <input
+                    type="search"
+                    id="global-search"
+                    placeholder="Search subjects, topics or questions..."
+                >
+
+                <button class="primary-btn" id="search-btn">Search</button>
+
+                <div id="search-results"></div>
+            </div>
+
+        </section>
+
+
+        <!-- SUBJECTS PAGE -->
+        <section id="subjects" class="page">
+
+            <h1>Explore Subjects</h1>
+            <p>Select a subject to explore its topics.</p>
+
+            <div class="subject-grid">
+
+                <div class="subject-card" data-subject="Computers">
+                    <span>💻</span>
+                    <h3>Computers</h3>
+                </div>
+
+                <div class="subject-card" data-subject="C Programming">
+                    <span>🔧</span>
+                    <h3>C Programming</h3>
+                </div>
+
+                <div class="subject-card" data-subject="Python">
+                    <span>🐍</span>
+                    <h3>Python</h3>
+                </div>
+
+                <div class="subject-card" data-subject="Java">
+                    <span>☕</span>
+                    <h3>Java</h3>
+                </div>
+
+                <div class="subject-card" data-subject="Artificial Intelligence">
+                    <span>🤖</span>
+                    <h3>Artificial Intelligence</h3>
+                </div>
+
+            </div>
+
+            <div class="search-section">
+                <h2>Search Topics</h2>
+
+                <input
+                    type="search"
+                    id="topic-search"
+                    placeholder="Search any topic..."
+                >
+
+                <button class="primary-btn" id="topic-search-btn">
+                    Search Topics
+                </button>
+            </div>
+
+            <div id="topic-results"></div>
+
+        </section>
+
+
+        <!-- AI ASSISTANT PAGE -->
+        <section id="assistant" class="page">
+
+            <h1>🤖 AI Study Assistant</h1>
+            <p>Ask questions about your subjects and topics.</p>
+
+            <label for="assistant-subject">Select Subject</label>
+
+            <select id="assistant-subject">
+                <option>Computers</option>
+                <option>C Programming</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>Artificial Intelligence</option>
+            </select>
+
+            <label for="assistant-question">Your Question</label>
+
+            <textarea
+                id="assistant-question"
+                rows="5"
+                placeholder="Ask your study question here..."
+            ></textarea>
+
+            <button class="primary-btn" id="assistant-send">
+                Ask Campus Learn AI
+            </button>
+
+            <div id="assistant-result"></div>
+
+        </section>
+
+
+        <!-- NOTES PAGE -->
+        <section id="notes" class="page">
+
+            <h1>📚 Study Notes</h1>
+            <p>Generate notes according to your subject and topic.</p>
+
+            <label for="note-subject">Select Subject</label>
+
+            <select id="note-subject">
+                <option>Computers</option>
+                <option>C Programming</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>Artificial Intelligence</option>
+            </select>
+
+            <label for="note-topic">Topic Name</label>
+
+            <input
+                type="text"
+                id="note-topic"
+                placeholder="Enter topic name..."
+            >
+
+            <label for="note-format">Notes Format</label>
+
+            <select id="note-format">
+                <option value="5 Lines">5 Lines</option>
+                <option value="Short Answer">Short Answer</option>
+                <option value="5-Mark">5-Mark Answer</option>
+                <option value="10-Mark">10-Mark Answer</option>
+                <option value="One Page">One Page</option>
+                <option value="Two Pages">Two Pages</option>
+                <option value="Detailed Explanation">Detailed Explanation</option>
+            </select>
+
+            <button class="primary-btn" id="generate-notes">
+                Generate Notes
+            </button>
+
+            <div id="notes-result"></div>
+
+            <h2>Saved Notes</h2>
+            <div id="saved-notes"></div>
+
+        </section>
+
+
+        <!-- QUIZ PAGE -->
+        <section id="quiz" class="page">
+
+            <h1>📝 Knowledge Quiz</h1>
+            <p>Test your knowledge with five questions.</p>
+
+            <label for="quiz-subject">Select Subject</label>
+
+            <select id="quiz-subject">
+                <option>Computers</option>
+                <option>C Programming</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>Artificial Intelligence</option>
+            </select>
+
+            <label for="quiz-topic">Topic (Optional)</label>
+
+            <input
+                type="text"
+                id="quiz-topic"
+                placeholder="Enter topic or leave empty for General..."
+            >
+
+            <label for="quiz-difficulty">Difficulty</label>
+
+            <select id="quiz-difficulty">
+                <option value="Easy">Easy</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <button class="primary-btn" id="create-quiz">
+                Start Quiz
+            </button>
+
+            <div id="quiz-result"></div>
+
+        </section>
+
+
+        <!-- CODE LAB PAGE -->
+        <section id="codelab" class="page">
+
+            <h1>💻 Code Lab</h1>
+            <p>Check your code for possible errors.</p>
+
+            <label for="code-language">Programming Language</label>
+
+            <select id="code-language">
+                <option value="C">C Programming</option>
+                <option value="Python">Python</option>
+                <option value="Java">Java</option>
+            </select>
+
+            <label for="code-editor">Write or Paste Your Code</label>
+
+            <textarea
+                id="code-editor"
+                rows="14"
+                placeholder="Paste your C, Python or Java code here..."
+                spellcheck="false"
+            ></textarea>
+
+            <button class="primary-btn" id="check-code">
+                🔍 Check My Code
+            </button>
+
+            <button class="secondary-btn" id="clear-code">
+                Clear Code
+            </button>
+
+            <div id="code-result"></div>
+
+        </section>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page">
+
+            <h1>📊 My Learning Dashboard</h1>
+            <p>Track your learning progress.</p>
+
+            <div id="dashboard-content"></div>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+       <section id="settings" class="page">
+
+    <h1>⚙️ Settings</h1>
+
+    <!-- THEME SETTINGS -->
+    <div class="card">
+        <h3>🎨 Appearance</h3>
+
+        <label for="theme-select">Choose Theme</label>
+        <select id="theme-select">
+            <option value="light">Light Theme</option>
+            <option value="dark">Dark Theme</option>
+        </select>
+    </div>
+
+    <!-- LANGUAGE SETTINGS -->
+    <div class="card">
+        <h3>🌐 Language Settings</h3>
+
+        <label for="settings-language">Choose Language</label>
+        <select id="settings-language">
+            <option value="english">English</option>
+            <option value="telugu">Telugu</option>
+            <option value="both">English + Telugu</option>
+        </select>
+    </div>
+
+    <!-- TEXT SIZE -->
+    <div class="card">
+        <h3>🔠 Text Size</h3>
+
+        <label for="text-size">Choose Text Size</label>
+        <select id="text-size">
+            <option value="medium">Medium</option>
+            <option value="small">Small</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="card">
+        <h3>🎓 About Campus Learn</h3>
+        <p><strong>Campus Learn</strong></p>
+        <p>Learn. Understand. Grow.</p>
+        <p>A learning platform for students to understand
+        Computer Science, Programming and Artificial Intelligence.</p>
+        <p>Version 1.0</p>
+    </div>
+
+    <!-- HELP -->
+    <div class="card">
+        <h3>❓ Help & Support</h3>
+        <p>Need help using Campus Learn?</p>
+        <p>Use Subjects to study, Notes to prepare answers,
+        Quiz to practise and Code Lab to check basic code errors.</p>
+    </div>
+
+    <!-- RESET -->
+    <div class="card">
+        <h3>🔄 Reset Settings</h3>
+        <p>Restore your default appearance and preferences.</p>
+
+        <button class="primary-btn" id="reset-settings">
+            Reset Settings
+        </button>
+    </div>
+
+    <button class="primary-btn" id="save-theme">
+        💾 Save Settings
+    </button>
+
+</section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Campus Learn</p>
+        <p>Learn. Understand. Grow.</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
