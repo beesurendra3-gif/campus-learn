@@ -3,7 +3,7 @@
    Notes + Quiz + Code Detection
 ========================================== */
 
-const API_BASE = "http://localhost:5000";
+const API_BASE = "https://campus-learn.onrender.com";
 
 const subjects = {
     "Computers": [
